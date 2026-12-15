@@ -45,7 +45,7 @@ A fully digitalized platform featuring:
 ## Technical Architecture
 
 ### Database Design
-- **20+ interconnected tables** with full relational integrity
+- **18 interconnected tables** with full relational integrity
 - Multi-DBMS support (MySQL, PostgreSQL, SQL Server)
 - Optimized indexes for performance
 - Normalized schema (3NF) ensuring data consistency
