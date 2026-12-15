@@ -97,7 +97,7 @@ Organizations face several challenges when running 360-degree evaluations:
 
 ## Database design
 
-The schema has more than 20 interconnected tables with full referential integrity: auto-incremented primary keys, foreign keys with ON DELETE CASCADE / SET NULL, indexes on frequently queried columns and uniqueness constraints.
+The schema has 18 interconnected tables with full referential integrity: auto-incremented primary keys, foreign keys with ON DELETE CASCADE / SET NULL, indexes on frequently queried columns and uniqueness constraints.
 
 The full entity-relationship diagram is in [database_diagram.md](database_diagram.md).
 
@@ -167,7 +167,7 @@ psql -U postgres -d postgres -f feedback360_postgresql.sql
 sqlcmd -S localhost -U sa -P YourPassword -i feedback360_sqlserver.sql
 ```
 
-3. Check that the tables were created. You should see 20 tables.
+3. Check that the tables were created. You should see 18 tables.
 
 ```sql
 -- MySQL / PostgreSQL
