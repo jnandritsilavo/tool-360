@@ -1,349 +1,258 @@
-# 360° Feedback Manager 🎯
+# 360 Feedback Manager
 
-[![Database](https://img.shields.io/badge/Database-MySQL%20%7C%20PostgreSQL%20%7C%20SQL%20Server-blue)](https://github.com)
+[![Database](https://img.shields.io/badge/Database-MySQL%20%7C%20PostgreSQL%20%7C%20SQL%20Server-blue)](https://github.com/jnandritsilavo/tool-360)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Status](https://img.shields.io/badge/Status-Concept-orange)](https://github.com)
+[![Status](https://img.shields.io/badge/Status-Concept-orange)](https://github.com/jnandritsilavo/tool-360)
 
-> Plateforme complète de gestion d'évaluations 360° - Collecte, anonymisation et restitution de feedbacks multi-sources pour le développement professionnel.
+A platform for managing 360-degree evaluations: collecting, anonymizing and reporting multi-source feedback for professional development.
 
-## 📋 Table des matières
+## Contents
 
-- [Vue d'ensemble](#vue-densemble)
-- [Contexte du projet](#contexte-du-projet)
-- [Fonctionnalités principales](#fonctionnalités-principales)
-- [Architecture de la base de données](#architecture-de-la-base-de-données)
+- [Overview](#overview)
+- [Key features](#key-features)
+- [Database design](#database-design)
 - [Installation](#installation)
-- [Structure de la base de données](#structure-de-la-base-de-données)
-- [Cas d'usage](#cas-dusage)
+- [Use cases](#use-cases)
 - [Roadmap](#roadmap)
-- [Contribution](#contribution)
-- [Licence](#licence)
+- [Contributing](#contributing)
+- [License](#license)
 
-## 🎯 Vue d'ensemble
+## Overview
 
-Le **360° Feedback Manager** est une solution conçue pour digitaliser et automatiser le processus d'évaluation multi-sources (360°) dans les organisations. Il permet de collecter des feedbacks anonymes provenant de différentes catégories de répondants (managers, pairs, collaborateurs, clients internes) et de générer des rapports d'analyse personnalisés.
+360 Feedback Manager digitizes and automates multi-source evaluation in organizations. It collects anonymous feedback from several groups of respondents (managers, peers, direct reports, internal clients) and produces personalized analysis reports.
 
-### Problématique
+### The problem
 
-Les organisations font face à plusieurs défis lors de la mise en place d'évaluations 360° :
-- **Complexité administrative** : Gestion manuelle chronophage (15-20h par campagne pour 50 collaborateurs)
-- **Anonymat difficile à garantir** : Crainte des répondants d'être identifiés
-- **Synthèse des données** : Difficulté à agréger et analyser les feedbacks de manière exploitable
-- **Suivi et relances** : Absence d'automatisation des rappels
+Organizations face several challenges when running 360-degree evaluations:
 
-### Solution
+- **Administrative burden**: manual handling takes 15 to 20 hours per campaign for 50 employees.
+- **Anonymity is hard to guarantee**: respondents fear being identified.
+- **Hard to synthesize**: feedback is difficult to aggregate into something actionable.
+- **No follow-up**: reminders are not automated.
 
-Cette plateforme propose :
-- ✅ **Automatisation complète** du workflow d'évaluation
-- ✅ **Anonymisation algorithmique** garantie par agrégation avec seuils configurables
-- ✅ **Tableaux de bord temps réel** pour le suivi des campagnes
-- ✅ **Rapports personnalisés** avec analyses statistiques et visualisations
-- ✅ **Notifications automatiques** et système de relances intelligent
+### The solution
 
-## 🚀 Fonctionnalités principales
+- Full automation of the evaluation workflow.
+- Algorithmic anonymization based on aggregation with configurable thresholds.
+- Real-time dashboards to follow campaigns.
+- Personalized reports with statistics and charts.
+- Automatic notifications and a reminder system.
 
-### 🔐 Gestion des utilisateurs et permissions
-- Système multi-rôles (Admin RH, Manager, Employé)
-- Authentification sécurisée avec hashage des mots de passe
-- Gestion granulaire des permissions par rôle
-- Profils utilisateurs enrichis (département, fonction, ancienneté)
+## Key features
 
-### 📊 Configuration des campagnes
-- Création de campagnes avec périodes définies
-- Sélection des collaborateurs évalués et des répondants
-- Configuration du référentiel de compétences à évaluer
-- Paramétrage des seuils d'anonymat (par défaut : minimum 3 répondants)
+### Users and permissions
 
-### 📚 Référentiel de compétences
-- Bibliothèque de compétences organisée par domaines :
-  - Leadership (vision stratégique, prise de décision)
-  - Communication (orale, écoute active)
-  - Compétences techniques
-  - Collaboration (travail d'équipe, transversalité)
-  - Résolution de problèmes (analyse, créativité)
-  - Gestion du temps (organisation, priorisation)
-- Échelles d'évaluation configurables (1-5, 1-10, qualitative)
-- Possibilité de créer des compétences personnalisées
+- Multi-role system (HR Admin, Manager, Employee).
+- Secure authentication with hashed passwords.
+- Fine-grained permissions per role.
+- Rich user profiles (department, position, seniority).
 
-### 📝 Collecte des feedbacks
-- Interface de questionnaire intuitive et responsive
-- Questions fermées (échelles de notation) et ouvertes (commentaires)
-- Sauvegarde automatique des réponses en cours
-- Indicateur de progression
-- Système de relances automatiques pour les non-répondants
+### Campaign setup
 
-### 🔒 Anonymisation et agrégation
-- Anonymisation par catégorie de répondants :
-  - Manager (hiérarchique direct)
-  - Peer (collègue de même niveau)
-  - Subordinate (collaborateur)
-  - Internal Client (autre département)
-  - Self (auto-évaluation)
-- Règles de seuil : affichage uniquement si ≥ 3 réponses par catégorie
-- Agrégation statistique : moyennes, médianes, écarts-types
-- Masquage intelligent des données insuffisantes
+- Campaigns with defined periods.
+- Selection of evaluated employees and respondents.
+- Configurable competency framework.
+- Configurable anonymity threshold (default: at least 3 respondents).
 
-### 📈 Restitution et rapports
-- Tableau de bord personnalisé pour chaque évalué
-- Visualisations graphiques par compétence et par catégorie
-- Comparaison avec moyennes organisationnelles (benchmarking)
-- Synthèse des commentaires qualitatifs anonymisés
-- Export PDF des rapports
+### Competency framework
 
-### 🔔 Notifications et communications
-- Notifications par email (invitation, relance, disponibilité du rapport)
-- Notifications in-app pour les actions importantes
-- Templates d'emails personnalisables
-- Historique complet des communications
+- A library of competencies organized by domain: leadership, communication, technical skills, collaboration, problem solving and time management.
+- Configurable rating scales (1-5, 1-10, qualitative).
+- Support for custom competencies.
 
-### 📊 Administration et suivi
-- Dashboard administrateur avec KPIs temps réel :
-  - Taux de participation global
-  - Nombre de réponses par catégorie
-  - Progression par participant
-- Gestion des relances ciblées
-- Historique et archivage des campagnes
-- Statistiques d'utilisation
+### Feedback collection
 
-## 🗄️ Architecture de la base de données
+- Responsive questionnaire interface.
+- Closed questions (rating scales) and open questions (comments).
+- Automatic saving of answers in progress and a progress indicator.
+- Automatic reminders for non-respondents.
 
-### Schéma conceptuel
+### Anonymization and aggregation
 
-La base de données est structurée autour de 5 modules principaux :
+- Results are grouped by respondent category: Manager, Peer, Subordinate, Internal Client and Self.
+- A category is shown only when it has at least 3 responses.
+- Statistical aggregation: mean, median and standard deviation.
+- Data that does not reach the threshold is masked.
 
-```
-┌─────────────────────┐
-│  RÉFÉRENTIEL        │
-│  - Rôles            │
-│  - Départements     │
-│  - Compétences      │
-└──────────┬──────────┘
-           │
-           ▼
-┌─────────────────────┐      ┌─────────────────────┐
-│  UTILISATEURS       │◄─────┤  CAMPAGNES          │
-│  - Users            │      │  - Campaigns        │
-│  - User_Roles       │      │  - Participants     │
-└──────────┬──────────┘      └──────────┬──────────┘
-           │                             │
-           ▼                             ▼
-┌─────────────────────┐      ┌─────────────────────┐
-│  FEEDBACKS          │      │  AGRÉGATION         │
-│  - Invitations      │─────►│  - Résultats        │
-│  - Réponses         │      │  - Rapports         │
-│  - Commentaires     │      └─────────────────────┘
-└─────────────────────┘
-```
+### Reporting
 
-### Tables principales
+- A personalized dashboard for each evaluated person.
+- Charts by competency and by category.
+- Comparison with organization-wide averages.
+- Summary of anonymized qualitative comments.
+- PDF report export.
 
-- **20+ tables interconnectées** avec intégrité référentielle complète
-- **Clés primaires** auto-incrémentées sur toutes les tables
-- **Clés étrangères** avec contraintes ON DELETE CASCADE/SET NULL
-- **Index optimisés** sur les colonnes fréquemment interrogées
-- **Contraintes d'unicité** pour garantir la cohérence des données
+### Notifications
 
-### Diagramme complet
+- Email notifications (invitation, reminder, report available) and in-app notifications.
+- Customizable email templates.
+- Full communication history.
 
-Consultez le fichier [database_diagram.md](database_diagram.md) pour le diagramme Entity-Relationship détaillé.
+### Administration
 
-## 💾 Installation
+- Administrator dashboard with real-time KPIs: participation rate, responses per category and progress per participant.
+- Targeted reminders.
+- Campaign history and archiving.
+- Usage statistics.
 
-### Prérequis
+## Database design
 
-- MySQL 8.0+ / PostgreSQL 13+ / SQL Server 2019+
-- Client SQL (MySQL Workbench, pgAdmin, SSMS)
-- (Optionnel) Docker pour environnement isolé
+The schema has more than 20 interconnected tables with full referential integrity: auto-incremented primary keys, foreign keys with ON DELETE CASCADE / SET NULL, indexes on frequently queried columns and uniqueness constraints.
 
-### Étapes d'installation
+The full entity-relationship diagram is in [database_diagram.md](database_diagram.md).
 
-#### 1. Clone du repository
+### Reference module
+
+- `roles`: user roles (Admin, HR_Manager, Manager, Employee)
+- `departments`: organizational departments
+- `competency_domains`: competency domains
+- `competencies`: competency library
+
+### Users module
+
+- `users`: user accounts
+- `user_roles`: user-role association (many-to-many)
+
+### Campaigns module
+
+- `campaign_statuses`: Draft, Active, Closed, Archived
+- `campaigns`: evaluation campaigns
+- `campaign_participants`: evaluated employees
+- `campaign_competencies`: competencies evaluated in a campaign
+- `respondent_categories`: respondent categories
+
+### Feedback module
+
+- `feedback_invitations`: invitations to give feedback
+- `competency_responses`: quantitative answers (scores)
+- `qualitative_comments`: qualitative comments
+
+### Aggregation module
+
+- `aggregated_results`: results aggregated by competency and category
+- `generated_reports`: generated PDF reports
+
+### System module
+
+- `notifications`: notification system
+- `audit_logs`: audit trail
+
+## Installation
+
+### Requirements
+
+- MySQL 8.0+, PostgreSQL 13+ or SQL Server 2019+
+- A SQL client (MySQL Workbench, pgAdmin, SSMS)
+- Optional: Docker for an isolated environment
+
+### Steps
+
+1. Clone the repository.
 
 ```bash
-git clone https://github.com/votre-username/feedback360.git
-cd feedback360
+git clone https://github.com/jnandritsilavo/tool-360.git
+cd tool-360
 ```
 
-#### 2. Choix de la base de données
+2. Run the script for your database engine.
 
-Trois scripts SQL sont fournis selon votre SGBD :
-
-**Pour MySQL :**
 ```bash
+# MySQL
 mysql -u root -p < feedback360_mysql.sql
-```
 
-**Pour PostgreSQL :**
-```bash
+# PostgreSQL
 psql -U postgres -d postgres -f feedback360_postgresql.sql
-```
 
-**Pour SQL Server :**
-```bash
+# SQL Server
 sqlcmd -S localhost -U sa -P YourPassword -i feedback360_sqlserver.sql
 ```
 
-#### 3. Vérification de l'installation
-
-Connectez-vous à votre base de données et vérifiez la création des tables :
+3. Check that the tables were created. You should see 20 tables.
 
 ```sql
 -- MySQL / PostgreSQL
-SELECT COUNT(*) FROM information_schema.tables 
+SELECT COUNT(*) FROM information_schema.tables
 WHERE table_schema = 'feedback360';
 
 -- SQL Server
 SELECT COUNT(*) FROM sys.tables;
 ```
 
-Vous devriez avoir **20 tables** créées.
+4. Optional sample data. The scripts include 4 user roles, 4 campaign statuses, 5 respondent categories, 6 competency domains and 11 example competencies.
 
-#### 4. Données de démo (optionnel)
+## Use cases
 
-Les scripts incluent des données initiales :
-- 4 rôles utilisateurs
-- 4 statuts de campagnes
-- 5 catégories de répondants
-- 6 domaines de compétences
-- 11 compétences exemples
+### Launching an annual campaign
 
-## 📊 Structure de la base de données
+1. An HR admin creates a campaign (for example "Annual evaluation 2024") with dates from 1 to 31 March.
+2. They select 50 employees to evaluate and 8 competencies from the framework.
+3. The system generates 250 invitations (5 respondents for each of the 50 employees) and sends the invitation emails.
+4. Reminders go out on day 7 and day 14 to non-respondents.
 
-### Module Référentiel
-- `roles` : Rôles utilisateurs (Admin, HR_Manager, Manager, Employee)
-- `departments` : Départements organisationnels
-- `competency_domains` : Domaines de compétences
-- `competencies` : Bibliothèque de compétences
+### Feedback for a manager
 
-### Module Utilisateurs
-- `users` : Comptes utilisateurs
-- `user_roles` : Association utilisateurs-rôles (many-to-many)
+A sales manager is evaluated by 1 manager, 3 peers, 4 direct reports and a self-evaluation. With 8 of 9 responses (89% participation), the report includes average scores per competency, self versus others comparison, the gap between the manager's and the team's perception, anonymized comments per category and a suggested development plan.
 
-### Module Campagnes
-- `campaign_statuses` : Statuts (Draft, Active, Closed, Archived)
-- `campaigns` : Campagnes d'évaluation
-- `campaign_participants` : Collaborateurs évalués
-- `campaign_competencies` : Compétences évaluées dans la campagne
-- `respondent_categories` : Catégories de répondants
+### Protecting anonymity
 
-### Module Feedbacks
-- `feedback_invitations` : Invitations à donner un feedback
-- `competency_responses` : Réponses quantitatives (scores)
-- `qualitative_comments` : Commentaires qualitatifs
+If an employee has only 2 peers in the department, the threshold of 3 is not reached. Peer scores are not displayed and the report shows an "insufficient data to guarantee anonymity" message. Other categories remain visible.
 
-### Module Agrégation
-- `aggregated_results` : Résultats agrégés par compétence et catégorie
-- `generated_reports` : Rapports PDF générés
+## Roadmap
 
-### Module Système
-- `notifications` : Système de notifications
-- `audit_logs` : Logs d'audit pour traçabilité
+### Phase 1: MVP (current)
 
-## 💼 Cas d'usage
+- [x] Complete database architecture
+- [x] Multi-engine SQL scripts
+- [x] Technical documentation
 
-### Scénario 1 : Lancement d'une campagne annuelle
+### Phase 2: Backend (in progress)
 
-1. **RH Admin** crée une campagne "Évaluation annuelle 2024"
-2. Configure les dates (1er mars - 31 mars)
-3. Sélectionne 50 collaborateurs à évaluer
-4. Choisit 8 compétences parmi le référentiel
-5. Le système génère automatiquement 250 invitations (5 répondants × 50 évalués)
-6. Envoi automatique des emails d'invitation
-7. Relances J+7 et J+14 pour les non-répondants
+- [ ] REST API (Node.js/Express or Python/FastAPI)
+- [ ] JWT authentication
+- [ ] CRUD endpoints for all entities
+- [ ] Aggregation and anonymization algorithm
+- [ ] Email notification system
 
-### Scénario 2 : Feedback pour un manager
+### Phase 3: Frontend
 
-**Participant** : Jean Dupont (Manager Commercial)
+- [ ] Admin interface (React or Vue.js)
+- [ ] HR dashboard
+- [ ] Questionnaire interface
+- [ ] Report visualizations (Chart.js or D3.js)
+- [ ] Mobile application (React Native)
 
-**Répondants invités :**
-- 1 Manager (son N+1)
-- 3 Peers (autres managers)
-- 4 Subordinates (son équipe)
-- 1 Self-evaluation
+### Phase 4: Advanced features
 
-**Résultats** :
-- 8/9 réponses (89% de taux de participation)
-- Rapport généré avec :
-  - Scores moyens par compétence
-  - Comparaison self vs. autres
-  - Écart entre perception manager et équipe
-  - Commentaires anonymisés par catégorie
-  - Plan de développement suggéré
+- [ ] Machine learning recommendations
+- [ ] Excel/CSV export of aggregated data
+- [ ] HRIS integration (Workday, SAP SuccessFactors)
+- [ ] Development plan management
+- [ ] Advanced analytics (trends, predictions)
 
-### Scénario 3 : Gestion de l'anonymat
+### Phase 5: Optimization
 
-**Situation** : Une collaboratrice n'a qu'**2 pairs** dans son département.
-
-**Protection activée** :
-- Le système détecte que le seuil minimum (3) n'est pas atteint
-- Les scores de la catégorie "Peer" ne sont **pas affichés** dans le rapport
-- Message affiché : *"Données insuffisantes pour garantir l'anonymat"*
-- Les autres catégories (Manager, Subordinates) restent visibles
-
-## 🛣️ Roadmap
-
-### Phase 1 - MVP ✅ (Actuel)
-- [x] Architecture de base de données complète
-- [x] Scripts SQL multi-SGBD
-- [x] Documentation technique
-
-### Phase 2 - Backend (En cours)
-- [ ] API REST (Node.js/Express ou Python/FastAPI)
-- [ ] Authentification JWT
-- [ ] Endpoints CRUD pour toutes les entités
-- [ ] Algorithme d'agrégation et anonymisation
-- [ ] Système de notifications email
-
-### Phase 3 - Frontend
-- [ ] Interface admin (React/Vue.js)
-- [ ] Dashboard RH
-- [ ] Interface de réponse aux questionnaires
-- [ ] Visualisations des rapports (Chart.js/D3.js)
-- [ ] Application mobile (React Native)
-
-### Phase 4 - Fonctionnalités avancées
-- [ ] Machine Learning pour recommandations
-- [ ] Export Excel/CSV des données agrégées
-- [ ] Intégration HRIS (Workday, SAP SuccessFactors)
-- [ ] Module de gestion des plans de développement
-- [ ] Analytics avancées (tendances, prédictions)
-
-### Phase 5 - Optimisations
-- [ ] Cache Redis pour performances
-- [ ] CDN pour fichiers statiques
-- [ ] Tests automatisés (Jest, Pytest)
+- [ ] Redis cache
+- [ ] CDN for static files
+- [ ] Automated tests (Jest, Pytest)
 - [ ] CI/CD (GitHub Actions)
 - [ ] Monitoring (Prometheus, Grafana)
 
-## 🤝 Contribution
+## Contributing
 
-Les contributions sont les bienvenues ! Pour contribuer :
+Contributions are welcome.
 
-1. Forkez le projet
-2. Créez une branche feature (`git checkout -b feature/AmazingFeature`)
-3. Committez vos changements (`git commit -m 'Add some AmazingFeature'`)
-4. Pushez vers la branche (`git push origin feature/AmazingFeature`)
-5. Ouvrez une Pull Request
+1. Fork the project.
+2. Create a feature branch.
+3. Commit your changes.
+4. Push the branch and open a pull request.
 
-### Guidelines
+Guidelines:
 
-- Respectez la structure de la base de données existante
-- Documentez tout nouveau champ ou table
-- Testez vos scripts SQL sur les 3 SGBD
-- Mettez à jour le diagramme ER si modification du schéma
+- Respect the existing database structure.
+- Document every new column or table.
+- Test SQL scripts on all three database engines.
+- Update the ER diagram when the schema changes.
 
-## 📄 Licence
+## License
 
-Ce projet est sous licence MIT. Voir le fichier [LICENSE](LICENSE) pour plus de détails.
-
-## 🌟 Remerciements
-
-- Inspiré par les meilleures pratiques RH en matière d'évaluation 360°
-- Conçu pour répondre aux besoins réels des départements RH
-- Architecture scalable pensée pour la croissance
-
----
-
-<p align="center">
-  Fait avec ❤️ pour améliorer le développement des talents en entreprise
-</p>
+This project is released under the MIT license. See [LICENSE](LICENSE) for details.
